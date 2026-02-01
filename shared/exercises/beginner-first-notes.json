@@ -1,0 +1,71 @@
+{
+  "id": "beginner-first-notes-01",
+  "title": "First Fretted Notes",
+  "description": "Learn your first notes on the fretboard - F on the 1st string and C on the 2nd string",
+  "mode": "note",
+  "difficulty": "beginner",
+  "bpm": 60,
+  "time_signature": [4, 4],
+  "targets": [
+    {
+      "note_name": "E",
+      "octave": 4,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 25,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "1st string open"
+    },
+    {
+      "note_name": "F",
+      "octave": 4,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 25,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "1st string, 1st fret"
+    },
+    {
+      "note_name": "G",
+      "octave": 4,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 25,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "1st string, 3rd fret"
+    },
+    {
+      "note_name": "B",
+      "octave": 3,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 25,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "2nd string open"
+    },
+    {
+      "note_name": "C",
+      "octave": 4,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 25,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "2nd string, 1st fret"
+    },
+    {
+      "note_name": "D",
+      "octave": 4,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 25,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "2nd string, 3rd fret"
+    }
+  ],
+  "scoring_rules": {
+    "pitch_weight": 0.6,
+    "timing_weight": 0.2,
+    "stability_weight": 0.2,
+    "pass_threshold": 0.7
+  }
+}

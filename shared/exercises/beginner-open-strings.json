@@ -1,0 +1,71 @@
+{
+  "id": "beginner-open-strings-01",
+  "title": "Open String Basics",
+  "description": "Learn to play and recognize the six open strings of the guitar in standard tuning (E A D G B E)",
+  "mode": "note",
+  "difficulty": "beginner",
+  "bpm": 60,
+  "time_signature": [4, 4],
+  "targets": [
+    {
+      "note_name": "E",
+      "octave": 2,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 30,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "6th string (thickest) - play open"
+    },
+    {
+      "note_name": "A",
+      "octave": 2,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 30,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "5th string - play open"
+    },
+    {
+      "note_name": "D",
+      "octave": 3,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 30,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "4th string - play open"
+    },
+    {
+      "note_name": "G",
+      "octave": 3,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 30,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "3rd string - play open"
+    },
+    {
+      "note_name": "B",
+      "octave": 3,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 30,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "2nd string - play open"
+    },
+    {
+      "note_name": "E",
+      "octave": 4,
+      "duration_beats": 4,
+      "pitch_tolerance_cents": 30,
+      "timing_tolerance_ms": 200,
+      "stability_required": true,
+      "hint": "1st string (thinnest) - play open"
+    }
+  ],
+  "scoring_rules": {
+    "pitch_weight": 0.6,
+    "timing_weight": 0.2,
+    "stability_weight": 0.2,
+    "pass_threshold": 0.7
+  }
+}

@@ -1,0 +1,19 @@
+# Audio capture and processing
+sounddevice>=0.4.6
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Pitch detection (optional, for comparison)
+aubio>=0.4.9
+
+# WebSocket server for IPC
+fastapi>=0.100.0
+uvicorn>=0.22.0
+websockets>=11.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Development
+pytest>=7.0.0
+pytest-asyncio>=0.21.0

@@ -1,0 +1,89 @@
+{
+  "id": "scale-c-major-01",
+  "title": "C Major Scale (Open Position)",
+  "description": "Play the C major scale in the open position: C D E F G A B C",
+  "mode": "scale",
+  "difficulty": "intermediate",
+  "bpm": 80,
+  "time_signature": [4, 4],
+  "targets": [
+    {
+      "note_name": "C",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "5th string, 3rd fret"
+    },
+    {
+      "note_name": "D",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "4th string open"
+    },
+    {
+      "note_name": "E",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "4th string, 2nd fret"
+    },
+    {
+      "note_name": "F",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "4th string, 3rd fret"
+    },
+    {
+      "note_name": "G",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "3rd string open"
+    },
+    {
+      "note_name": "A",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "3rd string, 2nd fret"
+    },
+    {
+      "note_name": "B",
+      "octave": 3,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "2nd string open"
+    },
+    {
+      "note_name": "C",
+      "octave": 4,
+      "duration_beats": 1,
+      "pitch_tolerance_cents": 20,
+      "timing_tolerance_ms": 100,
+      "stability_required": true,
+      "hint": "2nd string, 1st fret"
+    }
+  ],
+  "scoring_rules": {
+    "pitch_weight": 0.5,
+    "timing_weight": 0.3,
+    "stability_weight": 0.2,
+    "pass_threshold": 0.75
+  }
+}

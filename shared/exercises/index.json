@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "exercises": [
+    {
+      "id": "beginner-open-strings-01",
+      "file": "beginner-open-strings.json",
+      "category": "beginner",
+      "tags": ["open-strings", "fundamentals"]
+    },
+    {
+      "id": "beginner-first-notes-01",
+      "file": "beginner-first-notes.json",
+      "category": "beginner",
+      "tags": ["first-position", "notes"]
+    },
+    {
+      "id": "scale-c-major-01",
+      "file": "scale-c-major.json",
+      "category": "intermediate",
+      "tags": ["scales", "c-major"]
+    }
+  ],
+  "categories": {
+    "beginner": {
+      "name": "Beginner",
+      "description": "For players just starting out",
+      "order": 1
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "description": "For players with basic skills",
+      "order": 2
+    },
+    "advanced": {
+      "name": "Advanced",
+      "description": "For experienced players",
+      "order": 3
+    }
+  }
+}
