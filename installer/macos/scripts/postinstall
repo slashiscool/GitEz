@@ -1,0 +1,198 @@
+#!/bin/bash
+#
+# NotEz Dev Tools Installer - Post-installation Script
+# Installs all required development tools
+#
+
+# Log file
+LOG_FILE="/tmp/notez-devtools-install.log"
+INSTALL_DIR="/usr/local/notez-devtools"
+
+echo "" >> "$LOG_FILE"
+echo "Starting post-installation..." >> "$LOG_FILE"
+echo "Date: $(date)" >> "$LOG_FILE"
+
+# Colors for terminal output (when run manually)
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m'
+
+# Function to log and echo
+log_msg() {
+    echo "$1" >> "$LOG_FILE"
+    echo -e "$1"
+}
+
+# Get the actual user (not root)
+ACTUAL_USER="${SUDO_USER:-$USER}"
+ACTUAL_HOME=$(eval echo ~$ACTUAL_USER)
+
+log_msg "Installing as user: $ACTUAL_USER"
+log_msg "Home directory: $ACTUAL_HOME"
+
+# Track installation results
+RESULTS=""
+
+#
+# 1. Install Xcode Command Line Tools
+#
+log_msg ""
+log_msg "${BLUE}[1/4] Installing Xcode Command Line Tools...${NC}"
+
+if xcode-select -p &>/dev/null; then
+    log_msg "${GREEN}Xcode CLT already installed${NC}"
+    RESULTS="${RESULTS}xcode:ok\n"
+else
+    # Create trigger file
+    touch /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+
+    # Find CLT package
+    CLT_PACKAGE=$(softwareupdate -l 2>/dev/null | \
+        grep -B 1 -E "Command Line Tools" | \
+        awk -F"*" '/\*/ {print $2}' | \
+        sed 's/^ Label: //' | \
+        head -1)
+
+    if [ -n "$CLT_PACKAGE" ]; then
+        log_msg "Installing: $CLT_PACKAGE"
+        softwareupdate -i "$CLT_PACKAGE" --verbose >> "$LOG_FILE" 2>&1
+        rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+        RESULTS="${RESULTS}xcode:ok\n"
+    else
+        rm -f /tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress
+        log_msg "${YELLOW}Xcode CLT requires manual installation${NC}"
+        RESULTS="${RESULTS}xcode:manual\n"
+    fi
+fi
+
+#
+# 2. Install Homebrew
+#
+log_msg ""
+log_msg "${BLUE}[2/4] Installing Homebrew...${NC}"
+
+# Check if brew exists for the actual user
+if sudo -u "$ACTUAL_USER" bash -c 'command -v brew' &>/dev/null; then
+    log_msg "${GREEN}Homebrew already installed${NC}"
+    RESULTS="${RESULTS}homebrew:ok\n"
+else
+    log_msg "Installing Homebrew for $ACTUAL_USER..."
+
+    # Install Homebrew as the actual user
+    sudo -u "$ACTUAL_USER" /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" >> "$LOG_FILE" 2>&1
+
+    # Add to PATH for Apple Silicon
+    if [[ $(uname -m) == "arm64" ]]; then
+        BREW_PATH='eval "$(/opt/homebrew/bin/brew shellenv)"'
+        sudo -u "$ACTUAL_USER" bash -c "echo '$BREW_PATH' >> '$ACTUAL_HOME/.zprofile'" 2>/dev/null || true
+    fi
+
+    RESULTS="${RESULTS}homebrew:ok\n"
+fi
+
+#
+# 3. Install Python via Homebrew
+#
+log_msg ""
+log_msg "${BLUE}[3/4] Installing Python...${NC}"
+
+# Source brew for commands
+if [[ $(uname -m) == "arm64" ]]; then
+    BREW_BIN="/opt/homebrew/bin/brew"
+else
+    BREW_BIN="/usr/local/bin/brew"
+fi
+
+if [ -x "$BREW_BIN" ]; then
+    if sudo -u "$ACTUAL_USER" $BREW_BIN list python@3.11 &>/dev/null; then
+        log_msg "${GREEN}Python already installed via Homebrew${NC}"
+        RESULTS="${RESULTS}python:ok\n"
+    else
+        log_msg "Installing Python 3.11..."
+        sudo -u "$ACTUAL_USER" $BREW_BIN install python@3.11 >> "$LOG_FILE" 2>&1
+        RESULTS="${RESULTS}python:ok\n"
+    fi
+else
+    log_msg "${YELLOW}Homebrew not available, checking system Python...${NC}"
+    if command -v python3 &>/dev/null; then
+        log_msg "${GREEN}System Python available${NC}"
+        RESULTS="${RESULTS}python:ok\n"
+    else
+        RESULTS="${RESULTS}python:missing\n"
+    fi
+fi
+
+#
+# 4. Install Rust
+#
+log_msg ""
+log_msg "${BLUE}[4/5] Installing Rust...${NC}"
+
+if sudo -u "$ACTUAL_USER" bash -c 'command -v rustc' &>/dev/null; then
+    log_msg "${GREEN}Rust already installed${NC}"
+    RESULTS="${RESULTS}rust:ok\n"
+else
+    log_msg "Installing Rust via rustup..."
+    sudo -u "$ACTUAL_USER" bash -c 'curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y' >> "$LOG_FILE" 2>&1
+    RESULTS="${RESULTS}rust:ok\n"
+fi
+
+#
+# 5. Install Node.js via Homebrew
+#
+log_msg ""
+log_msg "${BLUE}[5/5] Installing Node.js...${NC}"
+
+if [ -x "$BREW_BIN" ]; then
+    if sudo -u "$ACTUAL_USER" $BREW_BIN list node@20 &>/dev/null || sudo -u "$ACTUAL_USER" $BREW_BIN list node &>/dev/null; then
+        log_msg "${GREEN}Node.js already installed via Homebrew${NC}"
+        RESULTS="${RESULTS}nodejs:ok\n"
+    else
+        log_msg "Installing Node.js 20..."
+        sudo -u "$ACTUAL_USER" $BREW_BIN install node@20 >> "$LOG_FILE" 2>&1
+        sudo -u "$ACTUAL_USER" $BREW_BIN link node@20 --force >> "$LOG_FILE" 2>&1 || true
+        RESULTS="${RESULTS}nodejs:ok\n"
+    fi
+else
+    if command -v node &>/dev/null; then
+        log_msg "${GREEN}Node.js available${NC}"
+        RESULTS="${RESULTS}nodejs:ok\n"
+    else
+        RESULTS="${RESULTS}nodejs:missing\n"
+    fi
+fi
+
+#
+# Summary
+#
+log_msg ""
+log_msg "=========================================="
+log_msg "  Installation Complete"
+log_msg "=========================================="
+log_msg ""
+log_msg "Results:"
+echo -e "$RESULTS" | while read line; do
+    if [[ -n "$line" ]]; then
+        tool=$(echo "$line" | cut -d: -f1)
+        status=$(echo "$line" | cut -d: -f2)
+        if [ "$status" = "ok" ]; then
+            log_msg "  ${GREEN}✓${NC} $tool"
+        elif [ "$status" = "manual" ]; then
+            log_msg "  ${YELLOW}!${NC} $tool (requires manual action)"
+        else
+            log_msg "  ${RED}✗${NC} $tool (not installed)"
+        fi
+    fi
+done
+
+log_msg ""
+log_msg "Log saved to: $LOG_FILE"
+log_msg ""
+log_msg "${GREEN}You may need to restart your terminal for all changes to take effect.${NC}"
+
+# Create a marker file indicating successful installation
+touch "$INSTALL_DIR/.installed" 2>/dev/null || true
+
+exit 0

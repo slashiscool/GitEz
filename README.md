@@ -35,13 +35,79 @@ NotEz uses a hybrid architecture:
 └─────────────────────────────────────────────────────────────┘
 ```
 
+## Quick Start - Easy Installation
+
+### Option 1: One-Command Setup (Recommended)
+
+The easiest way to get started! This automatically installs all required development tools:
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd GitEz
+
+# Run the automated setup (installs Xcode CLT, Homebrew, Python, Rust, Node.js)
+npm run setup
+```
+
+### Option 2: Double-Click Installer (No Terminal Required)
+
+For users who prefer not to use the terminal:
+
+1. Download the **Install NotEz Dev Tools.app** from the releases page
+2. Double-click to run
+3. Follow the on-screen instructions
+
+Or build the installer yourself:
+```bash
+./installer/macos/build-installer-app.sh
+# Find the app in: installer/macos/dist/
+```
+
+### Option 3: macOS Package Installer (.pkg)
+
+For IT administrators or enterprise deployment:
+
+```bash
+# Build the .pkg installer
+./installer/macos/build-pkg.sh
+
+# Install via double-click or command line:
+sudo installer -pkg installer/macos/dist/NotEz-DevTools-1.0.0.pkg -target /
+```
+
+### Check Your System
+
+Verify all tools are installed:
+
+```bash
+npm run setup:check
+# Or directly:
+./scripts/install/check-system.sh
+```
+
+### Install Individual Tools
+
+If you prefer to install tools one at a time:
+
+```bash
+npm run setup:xcode      # Xcode Command Line Tools
+npm run setup:homebrew   # Homebrew Package Manager
+npm run setup:python     # Python 3.11
+npm run setup:rust       # Rust via rustup
+npm run setup:nodejs     # Node.js 20
+```
+
 ## Prerequisites
 
-### For Development
+### Required Development Tools
 
-- **Node.js** 18+ and npm
-- **Python** 3.9+
-- **Rust** (for Tauri) - Install via [rustup](https://rustup.rs/)
+| Tool | Version | Purpose |
+|------|---------|---------|
+| **Xcode CLT** | Latest | C/C++ compiler for native extensions |
+| **Python** | 3.9+ | Audio processing engine |
+| **Rust** | Latest | Tauri desktop framework |
+| **Node.js** | 18+ | React frontend tooling |
 
 ### macOS Specific
 

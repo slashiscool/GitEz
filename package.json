@@ -1,0 +1,39 @@
+{
+  "name": "notez",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NotEz - Interactive Guitar Learning Application",
+  "scripts": {
+    "setup": "./scripts/install/setup-all.sh",
+    "setup:check": "./scripts/install/check-system.sh",
+    "setup:xcode": "./scripts/install/install-xcode.sh",
+    "setup:homebrew": "./scripts/install/install-homebrew.sh",
+    "setup:python": "./scripts/install/install-python.sh",
+    "setup:rust": "./scripts/install/install-rust.sh",
+    "setup:nodejs": "./scripts/install/install-nodejs.sh",
+    "dev": "npm run dev --prefix apps/desktop-ui",
+    "dev:ui": "npm run dev --prefix apps/desktop-ui",
+    "dev:tauri": "npm run tauri:dev --prefix apps/desktop-ui",
+    "build": "npm run build --prefix apps/desktop-ui",
+    "build:tauri": "npm run tauri:build --prefix apps/desktop-ui",
+    "install:ui": "npm install --prefix apps/desktop-ui",
+    "install:audio": "cd services/audio-engine && python3 -m venv venv && ./venv/bin/pip install -r requirements.txt",
+    "install:all": "npm run install:ui && npm run install:audio",
+    "build:installer": "./installer/macos/build-pkg.sh",
+    "build:installer-app": "./installer/macos/build-installer-app.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/notez/notez.git"
+  },
+  "keywords": [
+    "guitar",
+    "music",
+    "learning",
+    "tauri",
+    "react",
+    "audio"
+  ],
+  "author": "NotEz Team",
+  "license": "MIT"
+}

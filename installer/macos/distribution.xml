@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>NotEz Development Tools</title>
+    <organization>com.notez</organization>
+    <domains enable_localSystem="true"/>
+    <options customize="never" require-scripts="true" rootVolumeOnly="true"/>
+
+    <!-- Welcome screen -->
+    <welcome file="welcome.html" mime-type="text/html"/>
+
+    <!-- License -->
+    <license file="license.html" mime-type="text/html"/>
+
+    <!-- Readme -->
+    <readme file="readme.html" mime-type="text/html"/>
+
+    <!-- Conclusion -->
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+
+    <!-- Background image (optional) -->
+    <!-- <background file="background.png" alignment="bottomleft" scaling="none"/> -->
+
+    <!-- Installation check -->
+    <installation-check script="installationCheck()"/>
+    <script>
+        function installationCheck() {
+            if (system.compareVersions(system.version.ProductVersion, '11.0') &lt; 0) {
+                my.result.title = 'macOS Version Error';
+                my.result.message = 'NotEz Development Tools requires macOS 11.0 (Big Sur) or later.';
+                my.result.type = 'Fatal';
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+    <!-- Choices outline -->
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.notez.devtools"/>
+        </line>
+    </choices-outline>
+
+    <!-- Choice definition -->
+    <choice id="default"/>
+    <choice id="com.notez.devtools"
+            visible="false"
+            title="NotEz Development Tools"
+            description="Installs Xcode CLT, Homebrew, Python, Rust, and Node.js">
+        <pkg-ref id="com.notez.devtools"/>
+    </choice>
+
+    <!-- Package reference -->
+    <pkg-ref id="com.notez.devtools"
+             version="1.0"
+             onConclusion="none">notez-devtools.pkg</pkg-ref>
+</installer-gui-script>

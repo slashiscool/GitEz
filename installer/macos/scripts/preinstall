@@ -1,0 +1,51 @@
+#!/bin/bash
+#
+# NotEz Dev Tools Installer - Pre-installation Script
+# Runs before the main installation begins
+#
+
+# Log file
+LOG_FILE="/tmp/notez-devtools-install.log"
+echo "NotEz Dev Tools Installer - Pre-installation" > "$LOG_FILE"
+echo "Date: $(date)" >> "$LOG_FILE"
+echo "User: $USER" >> "$LOG_FILE"
+echo "" >> "$LOG_FILE"
+
+# Check macOS version
+OS_VERSION=$(sw_vers -productVersion)
+echo "macOS Version: $OS_VERSION" >> "$LOG_FILE"
+
+# Minimum macOS version (11.0 Big Sur)
+MIN_VERSION="11.0"
+
+version_compare() {
+    if [[ $1 == $2 ]]; then
+        return 0
+    fi
+    local IFS=.
+    local i ver1=($1) ver2=($2)
+    for ((i=0; i<${#ver1[@]}; i++)); do
+        if [[ -z ${ver2[i]} ]]; then
+            ver2[i]=0
+        fi
+        if ((10#${ver1[i]} > 10#${ver2[i]})); then
+            return 1
+        fi
+        if ((10#${ver1[i]} < 10#${ver2[i]})); then
+            return 2
+        fi
+    done
+    return 0
+}
+
+version_compare "$OS_VERSION" "$MIN_VERSION"
+result=$?
+
+if [ $result -eq 2 ]; then
+    echo "ERROR: macOS $MIN_VERSION or later is required." >> "$LOG_FILE"
+    echo "Your version: $OS_VERSION" >> "$LOG_FILE"
+    exit 1
+fi
+
+echo "Pre-installation checks passed" >> "$LOG_FILE"
+exit 0

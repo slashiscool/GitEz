@@ -11,7 +11,9 @@
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
     "lint": "eslint src --ext ts,tsx",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "setup:check": "../../scripts/install/check-system.sh",
+    "setup:all": "../../scripts/install/setup-all.sh"
   },
   "dependencies": {
     "@tauri-apps/api": "^1.5.0",
